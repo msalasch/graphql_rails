@@ -1,6 +1,6 @@
 module Mutations
   class CreatePost < GraphQL::Schema::Mutation
-    description "Create a post"
+    description 'Create a post'
 
     argument :post, Types::PostInputType, required: true, camelize: false
 
