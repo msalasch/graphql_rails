@@ -9,12 +9,18 @@ module Types
 
     # TODO: remove me
     field :test_field, String, null: false,
-      description: "An example field added by the generator"
+      description: 'An example field added by the generator'
     def test_field
-      "Hello World!"
+      'Hello World!'
     end
 
-    field :user, UserType, null: true, description: "Retrieves an user by ID" do
+    field :users, [UserType], null: false, description: 'Retrieves all users'
+
+    def users
+      User.all
+    end
+
+    field :user, UserType, null: true, description: 'Retrieves an user by ID' do
       argument :id, ID, required: true, description: 'An user id'
     end
 
@@ -22,7 +28,7 @@ module Types
       User.find_by(id: id)
     end
 
-    field :post, PostType, null: true, description: "Retrieves a post by ID" do
+    field :post, PostType, null: true, description: 'Retrieves a post by ID' do
       argument :id, ID, required: true, description: 'A Post id'
     end
 
@@ -30,7 +36,7 @@ module Types
       Post.find_by(id: id)
     end
 
-    field :comment, CommentType, null: true, description: "Retrieves a comment by ID" do 
+    field :comment, CommentType, null: true, description: 'Retrieves a comment by ID' do
       argument :id, ID, required: true, description: 'A Comment id'
     end
 
@@ -38,34 +44,32 @@ module Types
       Comment.find_by(id: id)
     end
 
-    field :login, String, null: true, description: "User login" do 
-      argument :email, String, required: true, description: "User email"
-      argument :password, String, required: true, description: "User password"
+    field :login, String, null: true, description: 'User login' do
+      argument :email, String, required: true, description: 'User email'
+      argument :password, String, required: true, description: 'User password'
     end
 
     def login(email:, password:)
       if user = User.find_by(email: email)&.authenticate(password)
         user.sessions.create.key
       else
-        "User not found"
+        'User not found'
       end
     end
 
-    field :current_user, UserType, null: true, description: "Get current user", camelize: false
+    field :current_user, UserType, null: true, description: 'Get current user', camelize: false
 
-    def current_user 
+    def current_user
       context[:current_user]
     end
 
-    field :logout, Boolean, null: false, description: "Log out user" do 
-      argument :key, String, required: true, description: "Session key"
-    end 
+    field :logout, Boolean, null: false, description: 'Log out user' do
+      argument :key, String, required: true, description: 'Session key'
+    end
 
     def logout(key:)
       Session.find_by(key: key).destroy
       true
     end
-
-
   end
 end
